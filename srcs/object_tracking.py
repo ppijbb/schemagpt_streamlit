@@ -98,7 +98,6 @@ class VideoProcessor(VideoProcessorBase):
             self.h_l += [box["ymax"] - box["ymin"]]
             self.windows += [data]
 
-            roi = image[box["ymin"]:box["ymax"], box["xmin"]:box["xmax"]]
             hsv_roi = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
             mask = cv2.inRange(hsv_roi, np.array((0., 60., 32.)), np.array((180., 255., 255.)))
             roi_hist = cv2.calcHist([hsv_roi], [0], mask, [180], [0, 180])

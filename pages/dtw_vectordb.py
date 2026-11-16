@@ -55,7 +55,7 @@ if __name__ == "__main__":
     with st.sidebar:
         try:
             openai_api_key = st.secrets["OPENAI_API_KEY"]
-        except Exception as e:
+        except Exception:
                 openai_api_key = st.text_input("OpenAI API Key", key="langchain_search_api_key_openai", type="password")
                 "[Get an OpenAI API key](https://platform.openai.com/account/api-keys)"
                 "[View the source code](https://github.com/streamlit/llm-examples/blob/main/pages/2_Chat_with_search.py)"
