@@ -72,7 +72,7 @@ def view(reader):
             tqdm_bar.empty()
 
             for t, readable_text in zip(scrollable_box.tabs(["easy", "paddle"]), [easy_data, paddle_data, ]):
-                t.write("\n\n".join(readable_text).replace("~", "\~"))
+                t.write("\n\n".join(readable_text).replace("~", "\\~"))
             # t.markdown(
             #     # pytesseract.image_to_string(
             #     #         Image.open("pages/image/ocr/test1.jpg"),
