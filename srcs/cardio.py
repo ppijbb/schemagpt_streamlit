@@ -158,11 +158,10 @@ def heq(args, st_layout):
     x = minmax_scaler.transform([inarg])
     num = knn_model.predict(x)
     result = round(knn_model.predict_proba(x)[0][1], 2)
-    vx = inarg.reshape(1, -1)
     try:
         # num2 = TNC.predict(vx)
         num2 = num
-    except:
+    except Exception:
         num2 = num
     # print(num, num2,
     #       Voting.predict(vx),  # voting
