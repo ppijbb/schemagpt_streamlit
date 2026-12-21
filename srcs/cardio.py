@@ -372,17 +372,6 @@ def scale_severity(args, st_layout):
     input_dist = distance(a, feature[0, 0], b, feature[0, 1], c, feature[0, 2], d)
     cluster_result = level(SCALER[num[0]].transform([[input_dist]]))
     
-    if (num[0] == 1 and cluster_result == 1):
-        ai_risk_lv = '고위험군'
-    elif (num[0] == 1 and cluster_result == 0):
-        ai_risk_lv = '위험군'
-    elif (num[0] == 0 and cluster_result == 0):
-        ai_risk_lv = '일반인'
-    elif (num[0] == 0 and cluster_result == 1):
-        ai_risk_lv = '건강인'
-    else:
-        ai_risk_lv = '오류'
-
     result = {
         "val_check1": int(num[0]),
         "val_check2": int(num2[0]),

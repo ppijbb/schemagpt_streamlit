@@ -63,11 +63,11 @@ async def handle_mentions(event, client, message, say):  # async function
     st.session_state["current_text"] = (
         text[:CURRENT_TEXT_MAX_LEN] if len(text) > CURRENT_TEXT_MAX_LEN else text
     )
-    result = requests.post("https://slack.com/api/chat.postMessage",
+    requests.post("https://slack.com/api/chat.postMessage",
         headers={"Authorization": "Bearer " + st.secrets["SLACK_APP_TOKEN"]},
         data={"channel": event["channel"],"text": "what's up"}
     )
-    api_response = await client.reactions_add(
+    await client.reactions_add(
         channel=event["channel"],
         timestamp=event["ts"],
         name="eyes",
