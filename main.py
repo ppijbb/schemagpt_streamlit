@@ -18,6 +18,16 @@ if __name__ == "__main__":
                     layout="wide",
                     initial_sidebar_state="auto",)
 
+    # Wrap long project titles instead of clipping them, and keep Korean words whole.
+    st.markdown("""
+      <style>
+      [data-testid="stMain"] { word-break: keep-all; overflow-wrap: break-word; }
+      [data-testid="stPageLink"] a span, [data-testid="stPageLink"] a p {
+        white-space: normal; overflow: visible; text-overflow: clip;
+      }
+      </style>
+      """, unsafe_allow_html=True)
+
     st.title('👋😄 Hello!')
     if "shared" not in st.session_state:
         st.session_state["shared"] = True

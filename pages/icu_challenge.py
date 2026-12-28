@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 
 from streamlit_pdf_viewer import pdf_viewer
 
@@ -54,7 +53,7 @@ if __name__ == "__main__":
         pdf_viewer("pages/image/icu_challenge/SNUBH.PDF", width=400, height=700)
 
     with col2:
-        components.iframe("https://snubh-hackathon.com/", height=700, scrolling=True)
+        st.iframe("https://snubh-hackathon.com/", height=700)
     st.markdown("Final Ensemble Model structure")
     st.image("pages/image/icu_challenge/icu_model.png")
     st.markdown("Explaining Ensemble Model Inference with SHAP")
