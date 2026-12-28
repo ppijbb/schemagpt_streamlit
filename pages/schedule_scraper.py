@@ -11,6 +11,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from srcs.st_utils import missing_secrets
+
 loop = asyncio.new_event_loop()
 asyncio.set_event_loop(loop)
 
@@ -35,7 +37,7 @@ if 'map' not in st.session_state:
         }
     )
 
-SCRAP_SEC = st.secrets.get("SCRAP_SEC", 0.5)
+SCRAP_SEC = 0.5 if missing_secrets("SCRAP_SEC") else st.secrets["SCRAP_SEC"]
 
 
 def get_month(date=(datetime.datetime.now() + datetime.timedelta(hours=9)).strftime("%Y%m")):

@@ -1,7 +1,8 @@
 # Generated from pyproject.toml for pip. Prefer: uv sync (see README)
 setuptools>=74.1.1
+pyarrow<26
 av
-streamlit>=1.52
+streamlit>=1.56
 streamlit-webrtc>=0.64
 streamlit_server_state
 streamlit-pdf-viewer
